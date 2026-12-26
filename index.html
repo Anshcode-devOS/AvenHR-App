@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2c21">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AvenHR">
+  <title>AvenHR — Workforce &amp; HR Admin Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desktop-backdrop">
+    <!-- Subtle brand ambience on desktop -->
+    <div class="desktop-brand-tag" aria-hidden="true">
+      <img src="icon-192.png" alt="">
+      <div>
+        <strong>AvenHR Suite</strong>
+        <span>Employee &amp; HR Administrator</span>
+      </div>
+    </div>
+
+    <div class="app-shell" id="appShell" data-role="employee">
+
+      <!-- Animated Splash Screen -->
+      <div class="splash-screen" id="splashScreen" aria-hidden="false">
+        <div class="splash-orb orb-1"></div>
+        <div class="splash-orb orb-2"></div>
+        <div class="splash-logo-wrap">
+          <img src="icon-192.png" alt="AvenHR logo" class="splash-logo">
+        </div>
+        <h1 class="splash-title">AvenHR</h1>
+        <p class="splash-sub">Workforce Intelligence &amp; HR Suite</p>
+        <div class="splash-badge">Local Demo • v2.0</div>
+        <div class="splash-loader"><span></span></div>
+      </div>
+
+      <!-- Demo portal selection -->
+      <section class="auth-screen hidden" id="authScreen">
+        <div class="auth-hero">
+          <div class="auth-logo-ring">
+            <img src="icon-192.png" alt="AvenHR" class="auth-logo">
+          </div>
+          <h1>AvenHR</h1>
+          <p>Employee &amp; HR Admin portals</p>
+        </div>
+
+        <div class="auth-card">
+          <div class="role-picker-label">Select a Demo Portal</div>
+          <div class="role-picker" id="loginRolePicker">
+            <button type="button" class="role-option active" data-demo-role="employee">
+              <span class="role-opt-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <strong>Open Employee Portal</strong>
+              <small>Sample employee workspace</small>
+            </button>
+            <button type="button" class="role-option admin-opt" data-demo-role="admin">
+              <span class="role-opt-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.5 6.5 19.5l1-6.2L3 8.9 9 8z"/></svg>
+              </span>
+              <strong>Open HR Admin Portal</strong>
+              <small>Sample HR workspace</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+                 <!-- Local Demo Workspace -->
+      <div class="main-app hidden" id="mainApp">
+
+        <!-- Sticky Header -->
+        <header class="app-header" id="appHeader">
+          <div class="header-left">
+            <button type="button" class="icon-btn" id="btnNavigationMenu" aria-label="Open navigation menu" title="Navigation menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            </button>
+            <button type="button" class="icon-btn header-back-btn hidden" id="btnDashboardBack" aria-label="Back to dashboard" title="Back to dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/><path d="M20 12H9"/></svg>
+            </button>
+            <img src="icon-192.png" alt="AvenHR" class="header-logo">
+            <div class="header-title-wrap">
+              <div class="header-brand">
+                <span id="headerTitle">AvenHR</span>
+                <span class="admin-crown hidden" id="adminHeaderTag">ADMIN</span>
+              </div>
+              <div class="header-subline">
+                <div class="header-sub" id="headerSub">Employee Portal</div>
+                <time class="header-current-time" id="headerCurrentTime" aria-label="Current local time">--:--:--</time>
+              </div>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button class="icon-btn" id="btnNotifications" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="dot-badge" id="notifBadge"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <main class="app-content" id="appContent">
+
+          <!-- ========================================== -->
+          <!-- EMPLOYEE PORTAL VIEWS                      -->
+          <!-- ========================================== -->
+
+          <!-- EMP 1: HOME -->
+          <section class="tab-view active" id="view-home">
+            <div class="greeting-block">
+              <p class="greeting-date" id="todayDateLabel">--</p>
+              <h2 class="greeting-name" id="greetingName">Welcome</h2>
+            </div>
+
+            <div class="hero-card emp-hero">
+              <div class="hero-grid-bg"></div>
+              <div class="hero-top">
+                <div>
+                  <span class="status-pill" id="clockStatusPill">Not Clocked In</span>
+                  <div class="hero-timer" id="liveTimer">00:00:00</div>
+                  <div class="hero-meta" id="clockMeta">Shift: 09:30 AM – 06:30 PM</div>
+                </div>
+                <div class="hero-clock-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <button class="btn btn-accent" id="btnClockToggle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span id="clockBtnLabel">Clock In</span>
+                </button>
+                <div class="hero-location" id="locationText">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>HQ Office • Ready</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Leave Left</span>
+                <strong class="kpi-value" id="kpiLeave">0 days</strong>
+                <span class="kpi-note">Annual balance</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Present</span>
+                <strong class="kpi-value" id="kpiPresent">0/0</strong>
+                <span class="kpi-note">This month</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Avg Hours</span>
+                <strong class="kpi-value" id="kpiAvgHrs">0.0h</strong>
+                <span class="kpi-note">Per workday</span>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-tile" data-action="apply-leave">
+                <span class="tile-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+                <span>Leave</span>
+              </button>
+              <button class="quick-tile" data-action="view-payslip">
+                <span class="tile-icon gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  </span>
+                <span>Payslip</span>
+              </button>
+              <button class="quick-tile" data-action="open-directory">
+                <span class="tile-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span>Directory</span>
+              </button>
+              <button class="quick-tile" data-action="open-tasks">
+                <span class="tile-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span>Tasks</span>
+              </button>
+            </div>
+
+            <div class="section-head">
+              <h3>Company Updates</h3>
+            </div>
+            <div class="card-list" id="announcementsList"></div>
+          </section>
+
+          <!-- EMP 2: ATTENDANCE -->
+          <section class="tab-view" id="view-attendance">
+            <div class="card attendance-summary-card">
+              <div class="card-row">
+                <div>
+                  <h3 class="card-title">Attendance Summary</h3>
+                  <p class="card-sub" id="attendanceMonthLabel">This month</p>
+                </div>
+                <span class="chip chip-green" id="attRateChip">0% Present</span>
+              </div>
+              <div class="attendance-summary-content">
+                <div class="attendance-donut" id="attendanceDonut" role="img" aria-label="Monthly attendance breakdown">
+                  <div class="attendance-donut-center">
+                    <strong id="attTrackedDays">0</strong>
+                    <span>Days tracked</span>
+                  </div>
+                </div>
+                <div class="attendance-summary-legend" id="attendanceSummaryLegend"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-row">
+                <div>
+                  <h3 class="card-title" id="attendanceCalendarMonth">Attendance Calendar</h3>
+                  <p class="card-sub">Monthly attendance overview</p>
+                </div>
+              </div>
+              <div class="calendar-weekdays" id="attendanceCalendarWeekdays"></div>
+              <div class="calendar-grid" id="attendanceCalendar"></div>
+              <div class="legend-row">
+                <span><i class="dot present"></i> Present</span>
+                <span><i class="dot remote"></i> Remote</span>
+                <span><i class="dot late"></i> Late</span>
+                <span><i class="dot leave"></i> Leave</span>
+                <span><i class="dot absent"></i> Absent</span>
+                <span><i class="dot off"></i> Off</span>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h3>Recent Check-ins</h3>
+              <select class="mini-select" id="attFilter">
+                <option value="all">All</option>
+                <option value="Present">Present</option>
+                <option value="Late">Late</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+            <div class="card-list" id="attendanceList"></div>
+          </section>
+
+          <!-- EMP 3: LEAVE -->
+          <section class="tab-view" id="view-leave">
+            <div class="balance-grid" id="leaveBalanceGrid"></div>
+
+            <button class="btn btn-primary btn-block" id="btnOpenLeaveModal">
+              + Request New Leave
+            </button>
+
+            <div class="section-head">
+              <h3>My Requests</h3>
+              <span class="muted-count" id="leaveReqCount">0 requests</span>
+            </div>
+            <div class="card-list" id="leaveRequestsList"></div>
+
+            <div class="section-head">
+              <h3>Upcoming Holidays</h3>
+            </div>
+            <div class="card-list" id="holidaysList"></div>
+          </section>
+
+          <!-- EMP 4: PAYROLL -->
+          <section class="tab-view" id="view-payroll">
+            <div class="hero-card emp-hero">
+              <div class="hero-grid-bg"></div>
+              <div class="card-row" style="position:relative;z-index:1;">
+                <div>
+                  <span class="hero-eyebrow" id="empPayrollLabel">Latest Net Pay</span>
+                  <div class="payroll-amount" id="payrollNetAmount">₹0</div>
+                  <div class="hero-meta" id="empPayrollMeta">Paid on 30 Nov 2026</div>
+                </div>
+                <button class="icon-btn light" id="btnToggleSalary" aria-label="Toggle salary visibility">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="payroll-split" style="position:relative;z-index:1;">
+                <div>
+                  <span>Gross Earnings</span>
+                  <strong id="payrollGross">₹0</strong>
+                </div>
+                <div>
+                  <span>Deductions</span>
+                  <strong id="payrollDeductions">₹0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Salary Breakdown</h3>
+              <div class="breakdown-list" id="salaryBreakdown"></div>
+            </div>
+
+            <div class="section-head">
+              <h3>Issued Payslips</h3>
+              <span class="muted-count" id="empSlipCount">0 slips</span>
+            </div>
+            <div class="card-list" id="payslipList"></div>
+          </section>
+
+          <!-- EMP 5: TASKS -->
+          <section class="tab-view" id="view-tasks">
+            <div class="greeting-block">
+              <p class="greeting-date">My Work</p>
+              <h2 class="greeting-name">Tasks & Duties</h2>
+            </div>
+            <div class="kpi-grid" id="employeeTaskKpis"></div>
+            <div class="section-head">
+              <h3>Assigned Tasks</h3>
+              <select class="mini-select" id="employeeTaskFilter">
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="card-list" id="employeeTaskList"></div>
+          </section>
+
+          <!-- EMP 5: PROFILE -->
+          <section class="tab-view" id="view-profile">
+            <div class="card profile-hero-card">
+              <div class="profile-avatar-wrap">
+                <div class="profile-avatar-lg" id="profileAvatar">
+                  <img id="profileAvatarImage" alt="Profile photo" class="hidden">
+                  <span id="profileAvatarInitials">AB</span>
+                </div>
+                <button type="button" class="profile-photo-edit" id="btnChangeProfilePhoto" aria-label="Change profile photo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="12" r="4"/></svg>
+                </button>
+              </div>
+              <input type="file" id="profilePhotoInput" accept="image/png,image/jpeg,image/webp" hidden>
+              <button type="button" class="profile-photo-action" id="btnRemoveProfilePhoto">Remove photo</button>
+              <h3 id="profileName">Employee</h3>
+              <p id="profileRole">Employee</p>
+              <span class="chip chip-green mono" id="profileEmpId">—</span>
+            </div>
+
+            <div class="card info-list">
+              <div class="info-row"><span>Company</span><strong id="profileCompany">AvenHR Technologies</strong></div>
+              <div class="info-row"><span>Work Email</span><strong id="profileEmail">—</strong></div>
+              <div class="info-row"><span>Personal Email</span><strong id="profilePersonalEmail">Not provided</strong></div>
+              <div class="info-row"><span>Contact</span><strong id="profilePhone">Not provided</strong></div>
+              <div class="info-row"><span>Address</span><strong id="profileAddress">Not provided</strong></div>
+              <div class="info-row"><span>Department</span><strong id="profileDept">—</strong></div>
+              <div class="info-row"><span>Reporting Manager</span><strong id="profileManager">Not assigned</strong></div>
+              <div class="info-row"><span>Work Location</span><strong id="profileLocation">Not provided</strong></div>
+            </div>
+
+            <div class="card settings-list">
+              <button class="setting-row" id="btnProfileDirectory">
+                <span>Team Directory</span>
+                <span class="chev">›</span>
+              </button>
+              <button class="setting-row" id="btnEditProfile">
+                <span>Edit Profile Details</span>
+                <span class="chip chip-gold">HR Admin Only</span>
+              </button>
+              <button class="setting-row" id="btnProfileSettings">
+                <span>Settings</span>
+                <span class="chev">›</span>
+              </button>
+              <button class="setting-row" id="btnProfileHelpDesk">
+                <span>Help Desk</span>
+                <span class="chev">›</span>
+              </button>
+              <button class="setting-row" id="btnProfileRateUs">
+                <span>Rate Us</span>
+                <span class="chev">›</span>
+              </button>
+              <button class="setting-row" id="btnProfileAbout">
+                <span>About AvenHR</span>
+                <span class="chev">›</span>
+              </button>
+              <div class="setting-row">
+                <span>Dark Mode</span>
+                <label class="switch">
+                  <input type="checkbox" id="toggleDarkMode">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <span>Push Notifications</span>
+                <label class="switch">
+                  <input type="checkbox" id="toggleNotifs" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+               <button class="setting-row" id="btnInstallApp">
+                <span>Install on Phone (PWA)</span>
+                <span class="chev">›</span>
+              </button>
+            </div>
+
+            <button class="btn btn-danger-outline btn-block" id="btnLogout">Sign Out</button>
+            <p class="app-version">AvenHR v2.0 • Local Demo</p>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- HR ADMINISTRATOR SUITE VIEWS               -->
+          <!-- ========================================== -->
+
+          <!-- ADMIN 1: EXECUTIVE OVERVIEW -->
+          <section class="tab-view" id="view-admin-home">
+            <div class="greeting-block">
+              <p class="greeting-date" id="adminOverviewDate">HR Command Center</p>
+              <h2 class="greeting-name" id="adminGreetingName">Workforce Overview</h2>
+            </div>
+
+            <div class="hero-card admin-hero">
+              <div class="hero-grid-bg"></div>
+              <div class="admin-hero-layout">
+                <div class="admin-hero-stats">
+                  <span class="status-pill gold-pill">HR Administrator</span>
+                  <div class="hero-timer" id="admHeroHeadcount">7 Staff</div>
+                  <div class="hero-meta" id="admHeroSub">5 Present • 1 Remote • 1 On Leave</div>
+                  <div class="hero-meta" id="admHeroPayroll" style="margin-top:6px;color:#f5dfa0;">Payroll data from HR records</div>
+                </div>
+                <div class="ring-wrap" id="admAttendanceRingWrap">
+                  <svg viewBox="0 0 84 84" class="ring-svg">
+                    <circle cx="42" cy="42" r="35" class="ring-bg"/>
+                    <circle cx="42" cy="42" r="35" class="ring-fill" id="admRingArc"/>
+                  </svg>
+                  <div class="ring-center">
+                    <strong id="admRingPct">86%</strong>
+                    <span>Active</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+             <!-- Action Center Counters -->
+            <div class="action-grid" id="admActionGrid"></div>
+
+            <div class="section-head">
+              <h3>Workforce Analytics</h3>
+            </div>
+            <div class="card analytics-card">
+              <div class="card-row">
+                <div>
+                  <h3 class="card-title">Today's Attendance</h3>
+                  <p class="card-sub" id="admAttendanceSubtitle">Live workforce status</p>
+                </div>
+                <span class="chip chip-green" id="admAttendanceActiveChip">0% active</span>
+              </div>
+              <div class="analytics-stacked" id="admAttendanceStack" aria-label="Attendance status distribution"></div>
+              <div class="analytics-legend" id="admAttendanceLegend"></div>
+            </div>
+
+            <div class="card analytics-card">
+              <div class="card-row">
+                <div>
+                  <h3 class="card-title">Payroll by Department</h3>
+                  <p class="card-sub">Estimated monthly net pay</p>
+                </div>
+                <span class="chip chip-gold" id="admPayrollChartTotal">₹0</span>
+              </div>
+              <div class="analytics-bars" id="admPayrollByDept"></div>
+            </div>
+
+            <div class="card analytics-card">
+              <div class="card-row">
+                <div>
+                  <h3 class="card-title">Team by Department</h3>
+                  <p class="card-sub">Share of total workforce</p>
+                </div>
+                <span class="chip chip-blue" id="admDepartmentTotal">0 staff</span>
+              </div>
+              <div class="analytics-stacked department-stack" id="admDepartmentStack" aria-label="Employee distribution by department"></div>
+              <div class="analytics-legend" id="admDepartmentLegend"></div>
+            </div>
+
+            <!-- Quick Admin Tools -->
+            <div class="section-head">
+              <h3>Administrator Tools</h3>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-tile" data-admin-action="manage-tasks">
+                <span class="tile-icon admin">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span>Tasks</span>
+              </button>
+              <button class="quick-tile" data-admin-action="manage-profiles">
+                <span class="tile-icon admin">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+                </span>
+                <span>Profiles</span>
+              </button>
+              <button class="quick-tile" data-admin-action="recruit-emp">
+                <span class="tile-icon admin">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </span>
+                <span>Recruit</span>
+              </button>
+              <button class="quick-tile" data-admin-action="grant-leave">
+                <span class="tile-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <span>Grant</span>
+              </button>
+              <button class="quick-tile" data-admin-action="issue-slip">
+                <span class="tile-icon gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+                <span>Payslip</span>
+              </button>
+              <button class="quick-tile" data-admin-action="broadcast">
+                <span class="tile-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                </span>
+                <span>Announce</span>
+              </button>
+            </div>
+
+            <!-- Audit Log -->
+            <div class="section-head">
+              <h3>Recent HR Activity</h3>
+              <button class="text-link-btn" id="btnAdmFullAudit">View all</button>
+            </div>
+            <div class="card-list" id="admAuditPreview"></div>
+
+            <!-- Admin Utilities -->
+            <div class="section-head">
+              <h3>More HR Works</h3>
+            </div>
+            <div class="card settings-list">
+              <button class="setting-row" id="btnAdmManageHolidays">
+                <span>Holiday Calendar Manager</span>
+                <span class="chev">›</span>
+              </button>
+              <button class="setting-row" id="btnAdmExportPack">
+                <span>Export Full HR Snapshot (.json)</span>
+                <span class="chev">›</span>
+              </button>
+              <div class="setting-row">
+                <span>Dark Mode</span>
+                <label class="switch">
+                  <input type="checkbox" id="admToggleDark">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ADMIN 2A: EMPLOYEE PROFILE MANAGEMENT -->
+          <section class="tab-view" id="view-admin-profiles">
+            <div class="greeting-block">
+              <p class="greeting-date">Employee Information</p>
+              <h2 class="greeting-name">Employee Profiles</h2>
+            </div>
+            <div class="search-row">
+              <input type="search" class="dir-search" style="margin-bottom:0;flex:1;" id="profileSearch" placeholder="Search employee, ID, role...">
+              <select class="mini-select" id="profileDeptFilter">
+                <option value="all">All Depts</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top:10px;" id="btnProfileRecruitStaff">+ Add / Onboard Employee</button>
+            <div class="section-head">
+              <h3>Employee Directory</h3>
+              <span class="muted-count" id="profileCount">0 staff</span>
+            </div>
+            <div class="card-list" id="admProfileList"></div>
+          </section>
+
+          <!-- ADMIN TASK MANAGEMENT -->
+          <section class="tab-view" id="view-admin-tasks">
+            <div class="greeting-block">
+              <p class="greeting-date">Duty Assignment</p>
+              <h2 class="greeting-name">Task Management</h2>
+            </div>
+            <div class="kpi-grid" id="admTaskKpis"></div>
+            <button class="btn btn-primary btn-block" id="btnAssignTask">+ Assign New Task</button>
+            <div class="section-head">
+              <h3>Employee Tasks</h3>
+              <select class="mini-select" id="adminTaskFilter">
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="card-list" id="admTaskList"></div>
+          </section>
+
+            <!-- ADMIN 2: RECRUITMENT & ROSTER -->
+          <section class="tab-view" id="view-admin-recruit">
+            <div class="seg-control" id="recruitSegControl">
+              <button class="seg-btn active" data-seg="pipeline">Hiring Pipeline</button>
+              <button class="seg-btn" data-seg="roster">Employee Roster</button>
+            </div>
+
+            <!-- Sub-pane: Pipeline -->
+            <div id="pane-pipeline">
+              <div class="kpi-grid" id="admRecruitKpis"></div>
+              <div class="btn-row">
+                <button class="btn btn-primary" style="flex:1;" id="btnAddCandidate">+ Add Candidate</button>
+                <button class="btn btn-gold-soft" style="flex:1;" id="btnDirectRecruit">+ Onboard Staff</button>
+              </div>
+              <div class="section-head">
+                <h3>Active Candidates</h3>
+                <select class="mini-select" id="candStageFilter">
+                  <option value="all">All Stages</option>
+                  <option value="Applied">Applied</option>
+                  <option value="Screening">Screening</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Offer">Offer</option>
+                </select>
+              </div>
+              <div class="card-list" id="admCandidateList"></div>
+              <div class="section-head">
+                <h3>Employee Registration Requests <span class="muted-count" id="registrationRequestCount">0</span></h3>
+                <button type="button" class="btn btn-gold-soft btn-sm" id="btnRefreshRegistrationRequests">Refresh</button>
+              </div>
+              <div class="card-list" id="admRegistrationRequestList"></div>
+            </div>
+
+            <!-- Sub-pane: Employee Roster -->
+            <div id="pane-roster" class="hidden">
+              <div class="search-row">
+                <input type="search" class="dir-search" style="margin-bottom:0;flex:1;" id="rosterSearch" placeholder="Search name, ID, role...">
+                <select class="mini-select" id="rosterDeptFilter">
+                  <option value="all">All Depts</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-block" style="margin-top:10px;" id="btnRosterAddStaff">+ Recruit New Employee</button>
+              <div class="section-head">
+                <h3>Workforce Directory</h3>
+                <span class="muted-count" id="rosterCount">0 staff</span>
+              </div>
+              <div class="card-list" id="admRosterList"></div>
+            </div>
+          </section>
+
+           <!-- ADMIN 3: LEAVE GRANT & APPROVALS -->
+          <section class="tab-view" id="view-admin-leaves">
+            <div class="kpi-grid" id="admLeaveKpis"></div>
+            <button class="btn btn-primary btn-block" id="btnAdminDirectGrant">+ Direct Grant / Adjust Leave</button>
+
+            <div class="filter-pills" id="admLeaveFilterPills">
+              <button class="fpill active" data-lf="Pending">Pending</button>
+              <button class="fpill" data-lf="Approved">Approved</button>
+              <button class="fpill" data-lf="Rejected">Rejected</button>
+              <button class="fpill" data-lf="all">All</button>
+            </div>
+
+            <div class="card-list" id="admLeaveQueue"></div>
+          </section>
+
+          <!-- ADMIN 4: ATTENDANCE CHECK & MUSTER ROLL -->
+          <section class="tab-view" id="view-admin-attendance">
+            <div class="card">
+              <div class="card-row">
+                <div>
+                  <h3 class="card-title">Daily Muster Roll</h3>
+                  <p class="card-sub">Check &amp; regularize staff attendance</p>
+                </div>
+                <button class="chip chip-gold" style="border:none;cursor:pointer;" id="btnExportAttCsv">Export CSV</button>
+              </div>
+              <div class="stacked-bar" id="admAttStackedBar"></div>
+              <div class="legend-row" id="admAttSummaryText" style="flex-wrap:wrap;gap:8px;margin-top:10px;"></div>
+            </div>
+
+            <div class="search-row" style="margin-bottom:12px;">
+              <input type="date" class="mini-select" id="admAttDate" style="flex:1;">
+              <select class="mini-select" id="admAttStatusFilter">
+                <option value="all">All Status</option>
+                <option value="Present">Present</option>
+                <option value="Remote">Remote</option>
+                <option value="Late">Late</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
+
+            <div class="card-list" id="admAttendanceRoster"></div>
+          </section>
+
+          <!-- ADMIN 5: PAYROLL & PAYSLIP ISSUE ENGINE -->
+          <section class="tab-view" id="view-admin-payroll">
+            <div class="hero-card admin-hero">
+              <div class="hero-grid-bg"></div>
+              <div style="position:relative;z-index:1;">
+                <div class="card-row">
+                  <span class="hero-eyebrow">Payroll Engine</span>
+                  <select class="mini-select dark-select" id="admPayMonth">
+                    <option value="December 2026">Dec 2026</option>
+                    <option value="November 2026">Nov 2026</option>
+                    <option value="October 2026">Oct 2026</option>
+                  </select>
+                </div>
+                <div class="payroll-amount" id="admPayTotalNet">₹0</div>
+                <div class="hero-meta" id="admPayProgressMeta">0 of 0 payslips issued</div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="admPayProgressBar" style="width:0%"></div>
+                </div>
+                <div class="btn-row" style="margin-top:14px;">
+                  <button class="btn btn-gold" style="flex:1.4;" id="btnIssueAllSlips">Issue All Pending</button>
+                  <button class="btn btn-glass" style="flex:1;" id="btnExportPayCsv">Export CSV</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h3>Employee Payroll Register</h3>
+              <span class="muted-count" id="admPayCount">0 staff</span>
+            </div>
+            <div class="card-list" id="admPayrollList"></div>
+          </section>
+
+        </main>
+
+        <!-- Employee Bottom Navigation -->
+        <nav class="bottom-nav" id="empBottomNav" aria-label="Employee Navigation">
+          <button class="nav-item active" data-tab="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-tab="tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Tasks</span>
+            <span class="task-notify-dot hidden" id="employeeTaskNotifyDot" aria-label="New task assigned"></span>
+          </button>
+          <button class="nav-item" data-tab="attendance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>Attend</span>
+          </button>
+          <button class="nav-item" data-tab="leave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Leave</span>
+          </button>
+          <button class="nav-item" data-tab="payroll">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payroll</span>
+          </button>
+          <button class="nav-item" data-tab="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <!-- HR Administrator Bottom Navigation -->
+        <nav class="bottom-nav admin-nav hidden" id="adminBottomNav" aria-label="HR Administrator Navigation">
+          <button class="nav-item active" data-tab="admin-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" data-tab="admin-profiles">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Profiles</span>
+          </button>
+          <button class="nav-item" data-tab="admin-recruit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/><path d="M12 11v6M9 14h6"/></svg>
+            <span>Recruit</span>
+          </button>
+          <button class="nav-item" data-tab="admin-tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Tasks</span>
+          </button>
+          <button class="nav-item" data-tab="admin-leaves">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            <span>Approvals</span>
+            <span class="nav-badge hidden" id="admLeaveNavBadge">0</span>
+          </button>
+          <button class="nav-item" data-tab="admin-attendance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>Attend</span>
+          </button>
+          <button class="nav-item" data-tab="admin-payroll">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Payroll</span>
+          </button>
+        </nav>
+
+        <div class="admin-drawer-overlay hidden" id="adminDrawerOverlay">
+          <aside class="admin-drawer" role="dialog" aria-modal="true" aria-labelledby="adminDrawerTitle">
+            <div class="admin-drawer-header">
+              <div class="admin-drawer-identity">
+                <img src="icon-192.png" alt="" class="admin-drawer-logo">
+                <div>
+                  <strong id="adminDrawerTitle">HR Admin</strong>
+                  <span id="adminDrawerName">AvenHR User</span>
+                  <small id="adminDrawerRole">Administrator</small>
+                </div>
+              </div>
+              <button type="button" class="icon-btn admin-drawer-close" id="btnCloseAdminDrawer" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <nav class="admin-drawer-nav" aria-label="App navigation">
+              <div class="drawer-role-links hidden" id="employeeDrawerLinks">
+                <span class="admin-drawer-label">EMPLOYEE WORKSPACE</span>
+                <button type="button" class="admin-drawer-link" data-employee-tab="home">Home</button>
+                <button type="button" class="admin-drawer-link" data-employee-tab="tasks">Tasks</button>
+                <button type="button" class="admin-drawer-link" data-employee-tab="attendance">Attendance</button>
+                <button type="button" class="admin-drawer-link" data-employee-tab="leave">Leave</button>
+                <button type="button" class="admin-drawer-link" data-employee-tab="payroll">Payroll</button>
+                <button type="button" class="admin-drawer-link" data-employee-tab="profile">Profile</button>
+              </div>
+              <div class="drawer-role-links hidden" id="adminDrawerLinks">
+                <span class="admin-drawer-label">HR ADMIN DASHBOARD</span>
+                <button type="button" class="admin-drawer-link" data-admin-tab="admin-home">Overview</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="admin-profiles">Employee Profiles</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="admin-recruit">Recruitment</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="admin-tasks">Task Management</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="admin-leaves">Leave Approvals</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="admin-attendance">Attendance</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="admin-payroll">Payroll</button>
+                <button type="button" class="admin-drawer-link" data-admin-action="audit">Audit Log</button>
+              </div>
+              <span class="admin-drawer-label">QUICK LINKS</span>
+              <button type="button" class="admin-drawer-link" data-admin-action="helpdesk">Help Desk</button>
+              <button type="button" class="admin-drawer-link" data-admin-action="settings">Settings</button>
+              <button type="button" class="admin-drawer-link" data-admin-action="notifications">Notifications</button>
+              <button type="button" class="admin-drawer-link" data-admin-action="rate">Rate Us</button>
+              <button type="button" class="admin-drawer-link" data-admin-action="about">About AvenHR</button>
+              <button type="button" class="admin-drawer-link" data-admin-action="logout">Sign Out</button>
+            </nav>
+          </aside>
+        </div>
+
+        <!-- Bottom Sheet Modal -->
+        <div class="modal-overlay hidden" id="modalOverlay">
+          <div class="modal-sheet" id="modalSheet" role="dialog" aria-modal="true">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+              <h3 id="modalTitle">Modal</h3>
+              <div class="sheet-header-actions">
+                <button type="button" class="icon-btn sheet-menu-btn hidden" id="btnModalMenu" aria-label="Open navigation menu" title="Open navigation menu">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                </button>
+                <button class="icon-btn" id="btnCloseModal" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="sheet-body" id="modalBody"></div>
+          </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast hidden" id="toast"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
